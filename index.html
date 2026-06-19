@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Arvind Arya | AI Tools Expert & ECE Student | 3D Portfolio</title>
+  <meta name="description" content="Personal 3D portfolio of Arvind Arya, an AI Tools Expert, Developer, and Electronics & Communication Engineering student at UIT RGPV Bhopal. Building futuristic automation & intelligent agents.">
+  <meta name="keywords" content="Arvind Arya, UIT RGPV Bhopal, AI Tools Expert, ECE Student, Python Developer, OpenAI, Claude, Gemini, Three.js, GSAP portfolio">
+  <meta name="author" content="Arvind Arya">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#3b82f6',
+              violet: '#8b5cf6',
+              pink: '#ec4899',
+              mint: '#10b981',
+              amber: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative min-h-screen bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+
+  <!-- Background Particle Canvas (Three.js) -->
+  <div id="three-container"></div>
+  
+  <!-- Animated Aurora Blurs -->
+  <div class="aurora-container">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+    <div class="aurora-blob aurora-blob-4"></div>
+  </div>
+
+  <!-- Custom Glowing Cursor (hidden on mobile) -->
+  <div id="custom-cursor-dot"></div>
+  <div id="custom-cursor-outline"></div>
+
+  <!-- Floating SVG Logos drifting in background -->
+  <!-- OpenAI -->
+  <svg class="logo-float w-12 h-12 text-brand-blue" style="top: 15%; left: 10%; animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22.062 10.608a4.93 4.93 0 0 0-.482-1.936 4.986 4.986 0 0 0-1.802-1.802 4.928 4.928 0 0 0-2.316-.622 4.93 4.93 0 0 0-.616-2.318 4.986 4.986 0 0 0-1.802-1.802c-.908-.524-1.9-.766-2.904-.704a4.92 4.92 0 0 0-3.324 1.704A4.93 4.93 0 0 0 6.88 5.614a4.928 4.928 0 0 0-2.316.622 4.986 4.986 0 0 0-1.802 1.802 4.928 4.928 0 0 0-.622 2.316 4.93 4.93 0 0 0-.482 1.936 4.986 4.986 0 0 0 1.802 1.802 4.928 4.928 0 0 0 2.316.622 4.93 4.93 0 0 0 .616 2.318c.524.908 1.182 1.566 2.088 2.088a4.928 4.928 0 0 0 5.22 0A4.93 4.93 0 0 0 17.12 18.38a4.928 4.928 0 0 0 2.316-.622 4.986 4.986 0 0 0 1.802-1.802 4.928 4.928 0 0 0 .622-2.316 4.93 4.93 0 0 0 .482-1.936 4.986 4.986 0 0 0-1.802-1.802c.088-.316.148-.64.18-.968zm-8.878 9.94a2.956 2.956 0 0 1-2.072-.852l5.656-3.266a.412.412 0 0 0 .206-.356v-6.974l1.968 1.136a.04.04 0 0 1 .02.032v5.772a4.136 4.136 0 0 1-5.778 4.508zm-7.794-3.13a2.954 2.954 0 0 1-.368-2.214l5.656-3.266a.412.412 0 0 0 .206-.356V4.608l1.968 1.136c.012.008.02.02.02.034v5.772c0 2.28-1.854 4.134-4.134 4.134a4.12 4.12 0 0 1-3.348-1.684zm-2.01-8.528a2.956 2.956 0 0 1 1.704-1.362l5.656 3.266a.412.412 0 0 0 .412 0L17.186 6.36l-1.968-1.136a.04.04 0 0 1-.02-.034V1.87a4.136 4.136 0 0 1 4.134 4.134 4.12 4.12 0 0 1-2.43 3.774zm7.842-4.132v6.532a.412.412 0 0 0 .412.356h6.532l-1.968 1.136a.04.04 0 0 1-.034.02h-5.772a4.136 4.136 0 0 1-4.134-4.134 4.12 4.12 0 0 1 .964-2.716zm9.852 4.394a2.954 2.954 0 0 1 .368 2.214l-5.656 3.266a.412.412 0 0 0-.206.356v6.974l-1.968-1.136a.04.04 0 0 1-.02-.034v-5.772c0-2.28 1.854-4.134 4.134-4.134a4.12 4.12 0 0 1 3.348 1.684zm2.01 8.528a2.956 2.956 0 0 1-1.704 1.362L13.8 13.918a.412.412 0 0 0-.412 0l-6.034 3.484 1.968 1.136c.012.008.02.02.02.034v3.32a4.136 4.136 0 0 1-4.134-4.134 4.12 4.12 0 0 1 2.43-3.774zm-8.892.428l-3.322-1.918a.412.412 0 0 0-.412 0l-3.322 1.918L8.2 12l3.322-1.918a.412.412 0 0 0 .412 0l3.322 1.918L12.012 13.918zm0-3.836l-3.322-1.918a.412.412 0 0 0-.412 0L4.956 10.082 8.2 8.164l3.322 1.918a.412.412 0 0 0 .412 0l3.322-1.918-3.232 1.918z"/>
+  </svg>
+  
+  <!-- Python -->
+  <svg class="logo-float w-10 h-10 text-brand-pink" style="top: 60%; left: 85%; animation-delay: -8s;" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M11.933 0c-2.85 0-2.673 1.233-2.673 1.233l.006 1.28H12.2c1.94 0 3.468 1.488 3.468 3.428v2.96h2.72s1.612-.22 1.612-2.907c0-2.688-1.57-3.923-3.968-4.24L11.933 0zm-2.67 4.152a1.272 1.272 0 0 0-1.267 1.27c0 .7.568 1.267 1.267 1.267.7 0 1.267-.568 1.267-1.267 0-.7-.568-1.27-1.267-1.27zM6.067 4.093c-2.4 0-3.967 1.554-3.967 4.24 0 2.688 1.612 2.908 1.612 2.908h2.72v-2.96c0-1.94 1.528-3.428 3.468-3.428h2.935v-1.28c0-.001.176-1.233-2.672-1.233L6.067 4.093zm8.8 8.4a1.272 1.272 0 0 0-1.267 1.27c0 .7.568 1.267 1.267 1.267.7 0 1.267-.568 1.267-1.267 0-.7-.568-1.27-1.267-1.27z"/>
+  </svg>
+
+  <!-- Claude (Simplified representation) -->
+  <svg class="logo-float w-12 h-12 text-brand-violet" style="top: 75%; left: 8%; animation-delay: -4s;" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm1.758 17.585H10.24l-.872-3.076H7.132l-.872 3.076H4.257L8.06 6.415h2.128l3.803 11.17zm6.309.003c-2.485 0-4.048-1.503-4.048-3.98v-7.193h2.247v7.054c0 1.232.71 1.905 1.8 1.905 1.092 0 1.802-.673 1.802-1.905V6.415h2.247v7.193c0 2.477-1.563 3.98-4.048 3.98z"/>
+  </svg>
+
+  <!-- Gemini (Four Point Star) -->
+  <svg class="logo-float w-10 h-10 text-brand-amber" style="top: 25%; left: 88%; animation-delay: -12s;" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0c.264 4.542 3.458 7.736 8 8-4.542.264-7.736 3.458-8 8-.264-4.542-3.458-7.736-8-8 4.542-.264 7.736-3.458 8-8z"/>
+  </svg>
+
+  <!-- Floating Sticky Glass Header -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-navbar py-4 px-6 md:px-12 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="#" class="flex items-center space-x-2 text-xl font-bold tracking-wider cursor-trigger">
+        <span class="text-gradient-primary">AA.</span>
+        <span class="text-xs uppercase font-extrabold px-2 py-0.5 rounded-full bg-slate-900 text-white tracking-widest">ECE & AI</span>
+      </a>
+      
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-700">
+        <a href="#about" class="hover:text-brand-violet transition-colors cursor-trigger">About</a>
+        <a href="#skills" class="hover:text-brand-violet transition-colors cursor-trigger">Skills</a>
+        <a href="#ai-tools" class="hover:text-brand-violet transition-colors cursor-trigger">AI Tools</a>
+        <a href="#projects" class="hover:text-brand-violet transition-colors cursor-trigger">Projects</a>
+        <a href="#contact" class="hover:text-brand-violet transition-colors cursor-trigger">Contact</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="hidden md:inline-flex items-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-slate-950 rounded-full hover:bg-brand-violet transition-colors shadow-sm cursor-trigger">
+        Hire Me
+      </a>
+
+      <!-- Mobile Nav Trigger -->
+      <button class="md:hidden text-slate-800 focus:outline-none cursor-trigger" id="mobile-menu-btn">
+        <i class="fa-solid fa-bars-staggered text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden absolute top-full left-0 w-full glass-navbar border-t border-slate-100 flex flex-col space-y-4 py-6 px-8 shadow-xl" id="mobile-menu">
+      <a href="#about" class="hover:text-brand-violet font-medium transition-colors cursor-trigger">About</a>
+      <a href="#skills" class="hover:text-brand-violet font-medium transition-colors cursor-trigger">Skills</a>
+      <a href="#ai-tools" class="hover:text-brand-violet font-medium transition-colors cursor-trigger">AI Tools</a>
+      <a href="#projects" class="hover:text-brand-violet font-medium transition-colors cursor-trigger">Projects</a>
+      <a href="#contact" class="hover:text-brand-violet font-medium transition-colors cursor-trigger">Contact</a>
+      <a href="#contact" class="w-full text-center py-2.5 bg-slate-950 text-white rounded-xl font-bold uppercase text-xs tracking-wider cursor-trigger">Hire Me</a>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <section class="min-h-screen relative pt-32 pb-20 px-6 md:px-12 flex items-center z-10 overflow-hidden" id="hero">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+      
+      <!-- Left Column: Copy & CTAs -->
+      <div class="lg:col-span-7 flex flex-col items-start space-y-6 text-left">
+        
+        <!-- Currently Building Badge -->
+        <div class="hero-badge inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm badge-pulse text-xs font-semibold text-slate-800">
+          <span class="w-2 h-2 rounded-full bg-brand-pink animate-ping"></span>
+          <span>Currently building with AI Agents</span>
+          <i class="fa-solid fa-wand-magic-sparkles text-brand-violet text-[10px]"></i>
+        </div>
+
+        <!-- Name -->
+        <h1 class="hero-title text-5xl md:text-7xl font-extrabold tracking-tight leading-none text-slate-900">
+          Hi, I'm <br>
+          <span class="text-gradient-primary">Arvind Arya</span>
+        </h1>
+
+        <!-- Typewriter Subtitle -->
+        <h2 class="hero-tagline text-xl md:text-2xl font-bold text-slate-700 h-10">
+          <span id="typewriter-text" class="typewriter-cursor"></span>
+        </h2>
+
+        <!-- Bio Paragraph -->
+        <p class="text-slate-600 max-w-xl text-base md:text-lg font-normal leading-relaxed">
+          Bridging the gap between hardware engineering and generative intelligence. Developing agentic AI systems, automated workflow pipelines, and microservice containers while pursuing my ECE studies.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="hero-ctas flex flex-wrap gap-4 pt-4">
+          <a href="#projects" class="px-7 py-3.5 bg-gradient-to-r from-brand-blue to-brand-violet hover:from-brand-violet hover:to-brand-pink text-white rounded-2xl font-bold text-sm tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 glow-blue cursor-trigger">
+            View Projects
+          </a>
+          <a href="#contact" class="px-7 py-3.5 bg-white border border-slate-200/80 hover:bg-slate-50 text-slate-800 rounded-2xl font-bold text-sm tracking-wider shadow-sm transition-all duration-300 cursor-trigger">
+            Let's Talk <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: 3D Floating Profile Photo -->
+      <div class="lg:col-span-5 flex justify-center items-center">
+        <div class="hero-profile-container relative p-8">
+          <div class="profile-wrapper">
+            <!-- Pulsing Rotating Halo -->
+            <div class="profile-halo"></div>
+            
+            <!-- Perspective Frame -->
+            <div class="profile-card" id="profile-card">
+              <!-- Arvind Arya Portrait Image -->
+              <img src="profile.jpg" alt="Arvind Arya Portrait" id="profile-img" class="profile-img">
+              
+              <!-- Light theme overlay highlight on cursor -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/40 pointer-events-none mix-blend-overlay"></div>
+            </div>
+          </div>
+          
+          <!-- Small Floating Cards around Profile for UI Richness -->
+          <div class="absolute -top-2 -right-2 glass-card py-2.5 px-4 shadow-lg text-xs font-bold text-slate-700 flex items-center space-x-2">
+            <i class="fa-brands fa-python text-sky-500 text-sm"></i>
+            <span>AI Developer</span>
+          </div>
+          <div class="absolute -bottom-2 -left-2 glass-card py-2.5 px-4 shadow-lg text-xs font-bold text-slate-700 flex items-center space-x-2">
+            <i class="fa-solid fa-microchip text-brand-pink text-sm animate-pulse"></i>
+            <span>ECE Student</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ABOUT SECTION
+       ========================================== -->
+  <section class="py-24 px-6 md:px-12 relative z-10 bg-white/30 backdrop-blur-sm border-y border-slate-100" id="about">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="section-header text-center mb-16">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-brand-violet bg-violet-100/60 px-3 py-1 rounded-full">Background</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 text-slate-900">About Me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Content Column -->
+        <div class="lg:col-span-7 about-content space-y-6 text-left">
+          <h3 class="text-2xl font-bold text-slate-900">Electronics Engineering Student & AI Architect</h3>
+          
+          <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+            I am currently pursuing my **B.Tech in Electronics & Communication Engineering** at **UIT RGPV Bhopal**. My academic background gives me a deep appreciation for hardware, signal processing, and low-level engineering.
+          </p>
+          <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+            Simultaneously, I've submerged myself in the generative AI ecosystem. I specialize in designing intelligent workflows, building prompt engineering pipelines, and deploying containerized applications with Docker. I combine the analytical precision of an ECE student with the speed and creativity of an AI developer.
+          </p>
+          
+          <!-- Key Points -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="flex items-center space-x-3 text-slate-700">
+              <i class="fa-solid fa-graduation-cap text-brand-blue text-lg"></i>
+              <span>UIT RGPV Bhopal (B.Tech)</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-700">
+              <i class="fa-solid fa-microchip text-brand-violet text-lg"></i>
+              <span>ECE Core & Microcontrollers</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-700">
+              <i class="fa-solid fa-robot text-brand-pink text-lg"></i>
+              <span>Agentic AI Pipelines & APIs</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-700">
+              <i class="fa-solid fa-cubes text-brand-mint text-lg"></i>
+              <span>Docker & Python Microservices</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Grid Column -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-6">
+          <div class="about-stats-card glass-card p-6 flex flex-col justify-between h-40">
+            <div class="flex justify-between items-center">
+              <span class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-brand-blue">
+                <i class="fa-solid fa-code"></i>
+              </span>
+              <span class="text-3xl font-extrabold text-slate-800">10+</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800">AI Integrations</h4>
+              <p class="text-xs text-slate-500 mt-1">APIs & Workflows</p>
+            </div>
+          </div>
+
+          <div class="about-stats-card glass-card p-6 flex flex-col justify-between h-40">
+            <div class="flex justify-between items-center">
+              <span class="w-10 h-10 rounded-xl bg-violet-100 flex items-center justify-center text-brand-violet">
+                <i class="fa-solid fa-terminal"></i>
+              </span>
+              <span class="text-3xl font-extrabold text-slate-800">20+</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800">Scripts & Tools</h4>
+              <p class="text-xs text-slate-500 mt-1">Python, C & Bash</p>
+            </div>
+          </div>
+
+          <div class="about-stats-card glass-card p-6 flex flex-col justify-between h-40">
+            <div class="flex justify-between items-center">
+              <span class="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center text-brand-pink">
+                <i class="fa-solid fa-cubes-stacked"></i>
+              </span>
+              <span class="text-3xl font-extrabold text-slate-800">5+</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800">Docker Deploy</h4>
+              <p class="text-xs text-slate-500 mt-1">Containerized Pipelines</p>
+            </div>
+          </div>
+
+          <div class="about-stats-card glass-card p-6 flex flex-col justify-between h-40">
+            <div class="flex justify-between items-center">
+              <span class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-brand-mint">
+                <i class="fa-solid fa-microchip"></i>
+              </span>
+              <span class="text-3xl font-extrabold text-slate-800">ECE</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800">Core Academic</h4>
+              <p class="text-xs text-slate-500 mt-1">Signals & Controllers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SKILLS SECTION (3D FLIP CARDS)
+       ========================================== -->
+  <section class="py-24 px-6 md:px-12 relative z-10" id="skills">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="section-header text-center mb-16">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-brand-blue bg-blue-100/60 px-3 py-1 rounded-full">Expertise</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 text-slate-900">Skills Matrix</h2>
+        <p class="text-slate-500 mt-3 max-w-xl mx-auto">Hover over the cards to flip them and view detailed real-world application contexts and my confidence level.</p>
+      </div>
+
+      <!-- Skills 3D Flip Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Skill 1: C Language -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-solid fa-code"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">C Language</h3>
+              <p class="text-xs text-slate-500 text-center">Core Programming & Microcontrollers</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Hardware registers, ECE lab projects, ESP32 firmware, and micro-controller algorithms.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>80%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-brand-blue h-full rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2: Python -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-indigo-50 text-violet-500 flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-brands fa-python"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">Python</h3>
+              <p class="text-xs text-slate-500 text-center">AI Scripting & API Integrations</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Developing intelligent agent scrapers, orchestrating LLM chains, and running automation scripts.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>90%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-brand-violet h-full rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 3: Docker -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-brands fa-docker"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">Docker</h3>
+              <p class="text-xs text-slate-500 text-center">Containerization & Microservices</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Packing AI services and database layers into containers for consistent production deploys.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>85%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-sky-500 h-full rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 4: OpenAI API -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-solid fa-microchip-aes"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">OpenAI API</h3>
+              <p class="text-xs text-slate-500 text-center">Intelligent Agents & GPT Models</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">GPT-4o agent configurations, system prompting, function calling, and structured output parser setup.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>95%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 5: Google AI / Gemini -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-amber flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-solid fa-sparkles"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">Google AI / Gemini</h3>
+              <p class="text-xs text-slate-500 text-center">Multimodal AI & Flash APIs</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Gemini 1.5 Flash multimodal integrations (video/audio processing) and context window exploitation.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>90%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-brand-amber h-full rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 6: Anthropic Claude API -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-solid fa-brain"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">Claude API</h3>
+              <p class="text-xs text-slate-500 text-center">Complex Reasoning & Writing</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Building complex reasoning loops, recursive refactoring nodes, and highly contextual chatbots.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>88%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-orange-500 h-full rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 7: Prompt Engineering -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-rose-50 text-brand-pink flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">AI Automation</h3>
+              <p class="text-xs text-slate-500 text-center">Prompt Design & Pipelines</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Few-shot prompting templates, Chain-of-Thought recipes, and Zapier/Make workflow logic.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>95%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-brand-pink h-full rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 8: AI Tools Expert -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front flex flex-col items-center justify-center space-y-3">
+              <span class="w-12 h-12 rounded-2xl bg-teal-50 text-brand-mint flex items-center justify-center text-2xl shadow-sm">
+                <i class="fa-solid fa-palette"></i>
+              </span>
+              <h3 class="font-bold text-slate-800 text-lg">AI Tools Expert</h3>
+              <p class="text-xs text-slate-500 text-center">ChatGPT, Midjourney, Stable Diffusion</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back text-left flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Application:</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Advanced image generation, control-net architectures, custom AI models, and rapid web prototyping.</p>
+              </div>
+              <div class="w-full">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>PROFICIENCY</span>
+                  <span>95%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-brand-mint h-full rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       AI TOOLS SECTION
+       ========================================== -->
+  <section class="py-24 px-6 md:px-12 relative z-10 bg-slate-50/50 backdrop-blur-sm border-t border-slate-100" id="ai-tools">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="section-header text-center mb-16">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-brand-pink bg-pink-100/60 px-3 py-1 rounded-full">Suite</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 text-slate-900">AI Tooling Arsenal</h2>
+        <p class="text-slate-500 mt-3 max-w-xl mx-auto">Generative tools and platforms that I operate daily to build, automate, and create visual content.</p>
+      </div>
+
+      <!-- Tool Grid with 3D Hover Tilt -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        
+        <!-- Tool 1: ChatGPT -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-message"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">ChatGPT Plus</h4>
+            <p class="text-xs text-slate-500 mt-1">Prompt engineering & Custom GPT creation</p>
+          </div>
+        </div>
+
+        <!-- Tool 2: Midjourney -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-violet-50 text-brand-violet flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-compass-drafting"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Midjourney</h4>
+            <p class="text-xs text-slate-500 mt-1">Text-to-image concept designs</p>
+          </div>
+        </div>
+
+        <!-- Tool 3: Stable Diffusion -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-rose-50 text-brand-pink flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Stable Diffusion</h4>
+            <p class="text-xs text-slate-500 mt-1">Local models & ComfyUI nodes</p>
+          </div>
+        </div>
+
+        <!-- Tool 4: Claude Artifacts -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-shapes"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Claude Artifacts</h4>
+            <p class="text-xs text-slate-500 mt-1">Rapid prototyping & SVG graphics</p>
+          </div>
+        </div>
+
+        <!-- Tool 5: Make.com -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-shuffle"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Make.com</h4>
+            <p class="text-xs text-slate-500 mt-1">Multi-step visual workflow automation</p>
+          </div>
+        </div>
+
+        <!-- Tool 6: Zapier -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-bolt"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Zapier</h4>
+            <p class="text-xs text-slate-500 mt-1">Lightweight app triggers & alerts</p>
+          </div>
+        </div>
+
+        <!-- Tool 7: Google AI Studio -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-sparkles"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Google AI Studio</h4>
+            <p class="text-xs text-slate-500 mt-1">Model testing & API prompt builds</p>
+          </div>
+        </div>
+
+        <!-- Tool 8: Cursor / VS Code -->
+        <div class="tool-card glass-card p-6 flex flex-col items-center justify-center text-center cursor-trigger space-y-4 hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300">
+          <span class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-3xl shadow-inner">
+            <i class="fa-solid fa-code"></i>
+          </span>
+          <div>
+            <h4 class="font-extrabold text-slate-800 text-base">Cursor IDE</h4>
+            <p class="text-xs text-slate-500 mt-1">AI-assisted software development</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PROJECTS SECTION
+       ========================================== -->
+  <section class="py-24 px-6 md:px-12 relative z-10 bg-white/20 backdrop-blur-sm border-y border-slate-100" id="projects">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="section-header text-center mb-16">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-brand-mint bg-emerald-100/60 px-3 py-1 rounded-full">Portfolio</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 text-slate-900">Featured Builds</h2>
+        <p class="text-slate-500 mt-3 max-w-xl mx-auto">Explore selected software and hardware integration projects representing my dual focus.</p>
+      </div>
+
+      <!-- Project Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Project 1 -->
+        <div class="project-card glass-card overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 cursor-trigger">
+          <!-- Top Accent Gradient -->
+          <div class="h-2 bg-gradient-to-r from-brand-blue to-brand-violet"></div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold tracking-widest uppercase text-brand-violet bg-violet-100/60 px-2 py-0.5 rounded-full">Software / AI</span>
+                <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-700 transition-colors cursor-trigger"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">Autonomous AI Agent Orchestrator</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                A modular framework built in Python to spin up isolated developer agents inside containerized Docker environments. Features dual LLM validation loops using Claude for reasoning and OpenAI for speedy code generation.
+              </p>
+            </div>
+            
+            <div class="space-y-4">
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Python</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Docker</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">OpenAI API</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Claude API</span>
+              </div>
+              
+              <!-- Link -->
+              <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-brand-blue hover:text-brand-violet group cursor-trigger">
+                Explore Repository <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-card overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 cursor-trigger">
+          <!-- Top Accent Gradient -->
+          <div class="h-2 bg-gradient-to-r from-brand-pink to-brand-amber"></div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold tracking-widest uppercase text-brand-pink bg-pink-100/60 px-2 py-0.5 rounded-full">Hardware / ECE</span>
+                <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-700 transition-colors cursor-trigger"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">Smart IoT Greenhouse Controller</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                An embedded ECE project leveraging the C language to run RTOS tasks on an ESP32 microcontroller. Collects moisture, humidity, and temperature data, outputting telemetry via MQTT.
+              </p>
+            </div>
+            
+            <div class="space-y-4">
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">C Language</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">ESP32 RTOS</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">MQTT Broker</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Hardware</span>
+              </div>
+              
+              <!-- Link -->
+              <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-brand-pink hover:text-brand-violet group cursor-trigger">
+                Explore Repository <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-card overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 cursor-trigger">
+          <!-- Top Accent Gradient -->
+          <div class="h-2 bg-gradient-to-r from-brand-mint to-brand-blue"></div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold tracking-widest uppercase text-brand-mint bg-emerald-100/60 px-2 py-0.5 rounded-full">AI Automation</span>
+                <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-700 transition-colors cursor-trigger"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">Multimodal Media Generator Pipeline</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                An automated generation workflow built on Make.com. Utilizes Gemini 1.5 Flash to scan documents, generate corresponding graphic prompts, calls Stable Diffusion to draw them, and schedules publishing automatically.
+              </p>
+            </div>
+            
+            <div class="space-y-4">
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Google Gemini</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Stable Diffusion</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Make.com</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Automate</span>
+              </div>
+              
+              <!-- Link -->
+              <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-brand-mint hover:text-brand-violet group cursor-trigger">
+                Explore Repository <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card glass-card overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 cursor-trigger">
+          <!-- Top Accent Gradient -->
+          <div class="h-2 bg-gradient-to-r from-brand-violet to-brand-pink"></div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold tracking-widest uppercase text-brand-violet bg-violet-100/60 px-2 py-0.5 rounded-full">Computer Vision / AI</span>
+                <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-700 transition-colors cursor-trigger"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">Gesture-Controlled AI Presenter</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                A simple computer vision tool built in Python using OpenCV and MediaPipe. Recognizes real-time hand gestures via camera to swap slides, integrating local speech-to-text to trigger voice command summaries.
+              </p>
+            </div>
+            
+            <div class="space-y-4">
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Python</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">OpenCV</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">MediaPipe</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">API</span>
+              </div>
+              
+              <!-- Link -->
+              <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-brand-violet hover:text-brand-pink group cursor-trigger">
+                Explore Repository <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card glass-card overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 cursor-trigger">
+          <!-- Top Accent Gradient -->
+          <div class="h-2 bg-gradient-to-r from-brand-amber to-brand-mint"></div>
+          
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-extrabold tracking-widest uppercase text-brand-amber bg-amber-100/60 px-2 py-0.5 rounded-full">Hardware / Robotics</span>
+                <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-700 transition-colors cursor-trigger"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">Obstacle-Avoiding Detector Robot</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                An autonomous wheeled robot designed around the Arduino platform. Employs an HC-SR04 ultrasonic sensor mounted on a 180° sweeping micro-servo to identify objects, dynamically calculating collision-free escape vectors.
+              </p>
+            </div>
+            
+            <div class="space-y-4">
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Arduino Uno</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">C++</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Robotics</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-md">Ultrasonic</span>
+              </div>
+              
+              <!-- Link -->
+              <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-brand-amber hover:text-brand-mint group cursor-trigger">
+                Explore Repository <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CONTACT SECTION
+       ========================================== -->
+  <section class="py-24 px-6 md:px-12 relative z-10" id="contact">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="section-header text-center mb-16">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-brand-violet bg-violet-100/60 px-3 py-1 rounded-full">Get In Touch</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-3 text-slate-900">Let's Connect</h2>
+        <p class="text-slate-500 mt-3">Ready to build something amazing together? Shoot me a message!</p>
+      </div>
+
+      <!-- Glassmorphism Contact Card -->
+      <div class="contact-card glass-card p-8 md:p-12 shadow-2xl relative">
+        <form id="portfolio-contact-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Name -->
+            <div class="flex flex-col space-y-2">
+              <label for="name" class="text-xs font-bold uppercase tracking-wider text-slate-600">Your Name</label>
+              <input type="text" id="name" required placeholder="John Doe" class="w-full bg-white/60 border border-slate-200/80 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet transition-colors">
+            </div>
+            <!-- Email -->
+            <div class="flex flex-col space-y-2">
+              <label for="email" class="text-xs font-bold uppercase tracking-wider text-slate-600">Your Email</label>
+              <input type="email" id="email" required placeholder="john@example.com" class="w-full bg-white/60 border border-slate-200/80 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet transition-colors">
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div class="flex flex-col space-y-2">
+            <label for="subject" class="text-xs font-bold uppercase tracking-wider text-slate-600">Subject</label>
+            <input type="text" id="subject" required placeholder="Inquiry about collaboration..." class="w-full bg-white/60 border border-slate-200/80 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet transition-colors">
+          </div>
+
+          <!-- Message -->
+          <div class="flex flex-col space-y-2">
+            <label for="message" class="text-xs font-bold uppercase tracking-wider text-slate-600">Message</label>
+            <textarea id="message" rows="5" required placeholder="Tell me about your project details..." class="w-full bg-white/60 border border-slate-200/80 rounded-xl px-4 py-4 text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet transition-colors"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="contact-btn w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-brand-blue to-brand-violet hover:shadow-lg hover:shadow-violet-200 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-300 cursor-trigger">
+              Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="py-12 border-t border-slate-100 relative z-10 bg-white/20 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+      
+      <!-- Left side: Brand -->
+      <div class="text-center md:text-left">
+        <a href="#" class="text-lg font-extrabold tracking-wider text-slate-900 cursor-trigger">
+          <span class="text-gradient-primary">Arvind Arya</span>
+        </a>
+        <p class="text-xs text-slate-500 mt-1">AI Tools Expert & ECE Student | UIT RGPV Bhopal</p>
+      </div>
+
+      <!-- Middle: Copyright -->
+      <p class="text-xs text-slate-400">&copy; 2026 Arvind Arya. All Rights Reserved. Built with Three.js & GSAP.</p>
+
+      <!-- Right side: Social links -->
+      <div class="flex space-x-6">
+        <a href="https://github.com/Arvind-7509" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-brand-blue transition-colors text-lg cursor-trigger"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="text-slate-400 hover:text-brand-blue transition-colors text-lg cursor-trigger"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="text-slate-400 hover:text-brand-blue transition-colors text-lg cursor-trigger"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="text-slate-400 hover:text-brand-blue transition-colors text-lg cursor-trigger"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT SCRIPTS & LIBS
+       ========================================== -->
+  <!-- Three.js (Core 3D Library) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- GSAP for Smooth Scroll & Tweens -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Main Script file -->
+  <script src="script.js"></script>
+  
+  <!-- Simple Mobile Navbar Toggle JS (Separated here for simplicity) -->
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars-staggered');
+          icon.classList.toggle('fa-xmark');
+        }
+      });
+      
+      // Close menu when clicking link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          const icon = menuBtn.querySelector('i');
+          if (icon) {
+            icon.classList.add('fa-bars-staggered');
+            icon.classList.remove('fa-xmark');
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
